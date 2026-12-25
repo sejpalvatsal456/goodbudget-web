@@ -34,9 +34,10 @@ export const mapTransaction = (tran: ApiTransaction): Transaction => {
     cat_name: tran.cat_name,
     merchant: tran.tran_merchant,
     amount: Number(tran.tran_amount), // negative = expense, positive = income
-    acc_id: tran.account_id,
+    acc_id: tran.acc_id,
     when: new Date(tran.created_at).toDateString(),
     status: tran.tran_status,
     type: tran.tran_type,
+    createdAt: new Date(tran.created_at)
   };
 };

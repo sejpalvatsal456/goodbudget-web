@@ -15,6 +15,7 @@ import { TransactionList } from "./components/transactions/TransactionList";
 import { CategoryPanel } from "./components/transactions/CategoryPanel";
 import { useCategory } from "./hooks/useCategory";
 import { mapTransaction } from "./utils/utils";
+import toast, { Toaster } from "react-hot-toast";
 
 const TransactionPage = () => {
   const [active, setActive] = useState<string>("Transactions");
@@ -55,10 +56,11 @@ const TransactionPage = () => {
       .filter((t) => filters.status === "all" || t.status === filters.status)
       .filter((t) => filters.type === "all" || t.type === filters.type);
     setFilteredTransactions(newTransactions);
+    console.log(newTransactions)
   }, [filters, transactions]);
 
   const handleSubmit = async (
-    value: Omit<Transaction, "id" | "when" | "cat_name">,
+    value: Omit<Transaction, "id" | "when" | "cat_name" | "createdAt">,
   ) => {
     const id = drawer?.id;
     const cat_id = value.cat_id || null;  
@@ -89,18 +91,25 @@ const TransactionPage = () => {
 
     const data = await res.json();
 
-    if(!data.ok) {
-      alert(data.msg);
+    if(!res.ok) {
+      toast.error("Something went wrong.");
       return;
     }
-
     // if (!data) return;
-
+    
+    console.log("Data from API: ");
+    console.log(data)
     const t = mapTransaction(data.result);
-    setFilteredTransactions((list) =>
-      id ? list.map((x) => (x.id === t.id ? t : x)) : [...list, t],
-    );
+    console.log("Transaction mapped: ");
+    console.log(t)
+    console.log("Old list: ");
+    console.log(filteredTransactions);
+    const newFilteredTransactions = id ? filteredTransactions.map((x) => (x.id === t.id ? t : x)) : [...filteredTransactions, t];
+    console.log("New list: ");
+    console.log(newFilteredTransactions);
+    setFilteredTransactions(newFilteredTransactions);
     setDrawer(null);
+    toast.success("Succesfully Added.");
   };
 
   const handledelete = async (id: string) => {
@@ -123,10 +132,11 @@ const TransactionPage = () => {
     <div className="flex min-h-screen bg-[#fffdfd] font-sans text-ink">
       <Sidebar active={active} onChange={setActive} />
       <div className="min-w-0 flex-1 px-4 py-5.5 lg:px-7">
+        <Toaster />
         <TransactionsHeader name={user?.user_name || "-"} />
         <div className="grid mt-5 gap-4 xl:grid-cols-[1fr_300px]">
           <div className="space-y-4">
-            <TransactionCard transactions={filteredTransactions} />
+            <TransactionCard transactions={filteredTransactions.sort((a: Transaction, b: Transaction) => b.createdAt.getTime() - a.createdAt.getTime())} />
             <TransactionFilter
               filters={filters}
               onChange={setFilters}

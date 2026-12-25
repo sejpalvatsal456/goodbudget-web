@@ -6,11 +6,11 @@ import { Button } from "../ui/Button";
 import { useAccount } from "../../hooks/useAccounts";
 import { useCategory } from "../../hooks/useCategory";
 
-type Values = Omit<Transaction, "id" | "when" | "cat_name">;
+type Values = Omit<Transaction, "id" | "when" | "cat_name" | "createdAt">;
 
-// TODO: Add Category Field after category page is created
+// TODO: Add Transaction Desc
 // TODO: Add Transaction Date to change
-// TODO: Add Transaction Mode
+// TODO: Add Transaction Modes
 
 const lock = (on: boolean) =>
   on ? { disabled: true, style: { backgroundColor: "#eee", color: "#888" } } : {};

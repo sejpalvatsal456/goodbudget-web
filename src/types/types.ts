@@ -42,7 +42,8 @@ export type Transaction = {
   when: string;
   acc_id: string;
   type: typeof TransactionTypeValues[number];
-  status: typeof TransactionStatusValues[number]
+  status: typeof TransactionStatusValues[number];
+  createdAt: Date;
 };
 
 export type ApiTransaction = {
@@ -50,7 +51,7 @@ export type ApiTransaction = {
   trans_desc: string,
   tran_status: "pending" | "success" | "failed",
   user_id: string,
-  account_id: string,
+  acc_id: string,
   tran_merchant: string,
   tran_mode: string,
   tran_type: "income" | "expense",
