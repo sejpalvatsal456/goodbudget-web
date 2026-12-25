@@ -22,8 +22,7 @@ const TransactionPage = () => {
   const [filters, setFilters] = useState(defaultFilter);
   const { transactions, loadingTransactions } = useTransactions();
   const { categories, loadingCategories } = useCategory();
-  const [filteredTransactions, setFilteredTransactions] =
-    useState<Transaction[]>(transactions);
+  const [filteredTransactions, setFilteredTransactions] = useState<Transaction[]>(transactions);
   const { user, apiFetch, isInitializing, statusCode } = useAuth();
   const [drawer, setDrawer] = useState<Partial<Transaction> | null>(null);
   const navigate = useNavigate();
